@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Portal</title>
+<style>
+    
+    header h1{
+        text-align: center;
+    }
+    .info, .portal{
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+       
+    }
+    label{
+        display: block;
+        margin-top: 10px;
+    }
+    input{
+        width: 200px;
+        padding: 5px;
+        margin-top: 5px;
+    }
+    button{
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .result{
+        margin-top: 20px;
+    }
+    .pass{
+        color: green;
+        font-weight: bold;
+    }
+    .fail{
+        color: red;
+        font-weight: bold;
+    }
+    .box{
+        background: white;
+        padding: 15px;
+        margin-top: 10px;
+        
+    }
+	
+</style>
+</head>
+<body>
+
+<header>
+<h1>College Pass Issuing Portal</h1>
+</header>
+<hr>
+
+<div class="info">
+<h1>About Exam Grade</h1>
+<p>In our college the exam result is based on the marks. Pass mark is <b>above 35</b> for each subject.</p>
+</div>
+
+<div class="portal">
+<h1>Pass Issuing Portal</h1>
+
+<form onsubmit="update(); return false;">
+    <label>English Mark</label>
+    <input type="number" class="mark1">
+
+    <label>Maths Mark</label>
+    <input type="number" class="mark2">
+
+    <label>Physics Mark</label>
+    <input type="number" class="mark3">
+
+    <label>Chemistry Mark</label>
+    <input type="number" class="mark4">
+
+    <label>Computer Mark</label>
+    <input type="number" class="mark5">
+
+    <button type="submit">Result</button>
+</form>
+
+<div class="result">
+    <div class="box passresult">
+        <h2>Pass Subjects</h2>
+        <div class="passlist"></div>
+    </div>
+
+    <div class="box failresult">
+        <h2>Fail Subjects</h2>
+        <div class="faillist"></div>
+    </div>
+
+    <div class="box overall">
+        <h2>Overall Result:</h2>
+        <h3 class="finalResult"></h3>
+    </div>
+</div>
+
+</div>
+
+<script>
+function update() {
+    let mark1 = Number(document.querySelector(".mark1").value);
+    let mark2 = Number(document.querySelector(".mark2").value);
+    let mark3 = Number(document.querySelector(".mark3").value);
+    let mark4 = Number(document.querySelector(".mark4").value);
+    let mark5 = Number(document.querySelector(".mark5").value);
+
+   
+
+    let passList = document.querySelector(".passlist");
+    let failList = document.querySelector(".faillist");
+    let final = document.querySelector(".finalResult");
+
+    passList.innerHTML = "";
+    failList.innerHTML = "";
+
+    let overallPass = true;
+
+    if(mark1 > 35){
+        passList.innerHTML += `<p class="pass">English - ${mark1}</p>`;
+    } else {
+        overallPass = false;
+        failList.innerHTML += `<p class="fail">English - ${mark1}</p>`;
+    }
+
+    if(mark2 > 35){
+        passList.innerHTML += `<p class="pass">Maths - ${mark2}</p>`;
+    } else {
+        overallPass = false;
+        failList.innerHTML += `<p class="fail">Maths - ${mark2}</p>`;
+    }
+
+    if(mark3 > 35){
+        passList.innerHTML += `<p class="pass">Physics - ${mark3}</p>`;
+    } else {
+        overallPass = false;
+        failList.innerHTML += `<p class="fail">Physics - ${mark3}</p>`;
+    }
+
+    if(mark4 > 35){
+        passList.innerHTML += `<p class="pass">Chemistry - ${mark4}</p>`;
+    } else {
+        overallPass = false;
+        failList.innerHTML += `<p class="fail">Chemistry - ${mark4}</p>`;
+    }
+
+    if(mark5 > 35){
+        passList.innerHTML += `<p class="pass">Computer - ${mark5}</p>`;
+    } else {
+        overallPass = false;
+        failList.innerHTML += `<p class="fail">Computer - ${mark5}</p>`;
+    }
+
+    if(overallPass){
+        final.innerHTML = `<h1 class="pass">PASS</h1>`;
+    } else {
+        final.innerHTML = `<h1 class="fail">FAIL</h1>`;
+    }
+}
+</script>
+
+
+</body>
+</html>
